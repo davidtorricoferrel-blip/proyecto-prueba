@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva y compra · Centro de Eventos</title>
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0; padding: 0;
+    background: #f4f6f9; color: #333;
+  }
+  header {
+    background: #1e1e2f; color: white;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    padding: 15px 0;
+  }
+  .container { width: 90%; max-width: 900px; margin: auto; }
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav a {
+    color: white; text-decoration: none; margin-left: 15px;
+    transition: color 0.3s;
+  }
+  .nav a:hover { color: #ffd43b; }
+  .brand span { font-weight: bold; font-size: 1.3em; }
+
+  h1, h2 {
+    text-align: center;
+    color: #1e1e2f;
+    margin-top: 30px;
+  }
+
+  .form {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .form-row {
+    margin-bottom: 15px;
+  }
+  label { display: block; font-weight: 600; margin-bottom: 5px; }
+  input, select, textarea {
+    width: 100%; padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+  }
+  textarea { resize: vertical; }
+  .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .grid label {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+  }
+  .grid label:hover {
+    background: #ffd43b33;
+    border-color: #ffd43b;
+  }
+
+  .btn {
+    display: inline-block;
+    background: #1e1e2f;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .btn:hover { background: #ffd43b; color: #000; }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    margin-top: 15px;
+  }
+
+  .footer {
+    background: #1e1e2f; color: white;
+    text-align: center; padding: 15px 0;
+    margin-top: 40px;
+  }
+
+  /* Animaciones */
+  .fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Resumen de reserva */
+  #resumen {
+    background: #fff7d6;
+    border: 2px solid #ffd43b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand"><span>Centro de Eventos</span></div>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="programacion.html">Programación</a>
+      <a href="reserva.html">Reserva y compra</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container fade-in">
+    <h1>Reserva y compra</h1>
+    <form class="form" id="reservaForm">
+      <div class="form-row">
+        <label>Nombre</label>
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+      </div>
+      <div class="form-row">
+        <label>Correo</label>
+        <input type="email" id="correo" placeholder="correo@ejemplo.com" required>
+      </div>
+      <div class="form-row">
+        <label>Ciudad</label>
+        <select id="ciudad">
+          <option>La Paz</option>
+          <option>Santa Cruz de la Sierra</option>
+          <option>Cochabamba</option>
+          <option>Sucre</option>
+          <option>Tarija</option>
+          <option>Potosí</option>
+          <option>Oruro</option>
+          <option>Beni</option>
+          <option>Pando</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Evento (programado)</label>
+        <select id="evento" required>
+          <option>Concierto Urbana 2025</option>
+          <option>Expo Emprendedores</option>
+          <option>Festival Gastronómico</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Precios</label>
+        <div class="grid">
+          <label><input type="radio" name="plan" value="VIP — 80 Bs" data-amount="80" checked> VIP — 80 Bs</label>
+          <label><input type="radio" name="plan" value="SUPER VIP — 150 Bs" data-amount="150"> SUPER VIP — 150 Bs</label>
+          <label><input type="radio" name="plan" value="TEAM VIP — 600 Bs" data-amount="600"> TEAM VIP (9 personas) — 600 Bs</label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Descripción</label>
+        <textarea id="descripcion" rows="3" placeholder="Detalles adicionales"></textarea>
+      </div>
+
+      <div id="resumen" class="fade-in">
+        <h3>📝 Resumen de tu reserva</h3>
+        <p><strong>Nombre:</strong> <span id="rNombre">—</span></p>
+        <p><strong>Ciudad:</strong> <span id="rCiudad">—</span></p>
+        <p><strong>Evento:</strong> <span id="rEvento">—</span></p>
+        <p><strong>Plan:</strong> <span id="rPlan">—</span></p>
+        <p><strong>Total:</strong> <span id="rTotal">0 Bs</span></p>
+      </div>
+
+      <div class="form-row" style="text-align:center; margin-top:20px;">
+        <a class="btn" href="#pago">Ir a Pagar</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="pago" class="section">
+  <div class="container fade-in">
+    <h2>Pasarela de pago</h2>
+    <div class="form">
+      <div class="form-row">
+        <label>Método de pago</label>
+        <select id="methodSel">
+          <option value="pay-qr">QR</option>
+          <option value="pay-card">Tarjeta</option>
+          <option value="pay-tigo">Tigo Money</option>
+        </select>
+      </div>
+
+      <!-- QR -->
+      <div id="pay-qr" class="card" style="padding:16px">
+        <p>Monto a pagar: <strong id="qrAmount">Selecciona un plan</strong></p>
+        <img src="../Imagenes/qr.jpg" alt="QR (placeholder)" style="width:260px;border-radius:8px">
+        <button class="btn" onclick="alert('✅ Pago con QR registrado correctamente')">COMPRAR</button>
+      </div>
+
+      <!-- Tarjeta -->
+      <div id="pay-card" class="card" style="padding:16px;display:none">
+        <div class="form-row"><label>Número de tarjeta</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19"></div>
+        <div class="form-row"><label>MM/AA</label><input type="text" placeholder="MM/AA" maxlength="5"></div>
+        <div class="form-row"><label>CVV</label><input type="password" placeholder="***" maxlength="4"></div>
+        <button class="btn" onclick="alert('💳 Compra realizada al instante')">REALIZAR COMPRA AL INSTANTE</button>
+      </div>
+
+      <!-- Tigo Money -->
+      <div id="pay-tigo" class="card" style="padding:16px;display:none">
+        <p>Depositar a N° <strong>70000000</strong></p>
+        <div class="form-row"><label>Monto</label><input type="number" placeholder="0.00"></div>
+        <button class="btn" onclick="alert('📱 Pago reportado por Tigo Money')">COMPRAR</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">© 2025 Centro de Eventos</div>
+</footer>
+
+<script>
+// Mostrar método de pago seleccionado
+document.getElementById('methodSel').addEventListener('change', (e)=>{
+  const val=e.target.value;
+  document.getElementById('pay-qr').style.display = (val==='pay-qr')?'block':'none';
+  document.getElementById('pay-card').style.display = (val==='pay-card')?'block':'none';
+  document.getElementById('pay-tigo').style.display = (val==='pay-tigo')?'block':'none';
+});
+
+// Actualizar resumen en tiempo real
+const form = document.getElementById('reservaForm');
+const radios = form.querySelectorAll('input[name="plan"]');
+
+function actualizarResumen() {
+  document.getElementById('rNombre').textContent = document.getElementById('nombre').value || '—';
+  document.getElementById('rCiudad').textContent = document.getElementById('ciudad').value;
+  document.getElementById('rEvento').textContent = document.getElementById('evento').value;
+  const plan = document.querySelector('input[name="plan"]:checked');
+  document.getElementById('rPlan').textContent = plan.value;
+  document.getElementById('rTotal').textContent = plan.dataset.amount + ' Bs';
+  document.getElementById('qrAmount').textContent = plan.dataset.amount + ' Bs';
+}
+
+form.addEventListener('input', actualizarResumen);
+radios.forEach(r => r.addEventListener('change', actualizarResumen));
+</script>
+</body>
+</html>
